@@ -1,0 +1,36 @@
+import { call, addr, API, KEY_URL, MemecoinApiError } from './lib/client.js';
+import { usd, pct, num, short, ago, yes, table } from './lib/format.js';
+export { API, KEY_URL, MemecoinApiError };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export const USAGE = 'Usage: smart-money-tracker <wallet> [more wallets...] [--interval 30] [--once] [--json]\nOr put one wallet per line in wallets.txt.';
+
+/** A wallet's latest memecoin buys and sells. */
+export const walletTrades = (wallet, { limit = 10, ...o } = {}) => call('/v1/memecoin/wallet/' + addr(wallet, 'wallet') + '/trades', { ...o, query: { limit } });
+
+/** Trades not seen before, oldest first. Adds them to seen. */
+export function fresh(trades, seen) {
+  const out = (trades || []).filter((t) => !seen.has(t.signature));
+  out.forEach((t) => seen.add(t.signature));
+  return out.reverse();
+}
+
+export const line = (wallet, t, label) => [ago(t.at).padStart(4), (label || short(wallet)).padEnd(12), t.side === 'buy' ? 'BUY ' : 'SELL', num(t.sol, 3).padStart(8) + ' SOL', t.mint].join('  ');
+
+export async function run(args) {
+  let wallets = args._;
+  if (!wallets.length) { try { const { readFileSync } = await import('node:fs'); wallets = readFileSync('wallets.txt', 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#')); } catch { /* none */ } }
+  if (!wallets.length) throw new Error(USAGE);
+  const seen = new Set();
+  let first = true;
+  for (;;) {
+    for (const w of wallets) {
+      const d = await walletTrades(w, { limit: 10 });
+      for (const t of fresh(d.trades, seen)) if (!first || args.once) console.log(args.json ? JSON.stringify({ wallet: w, ...t }) : line(w, t));
+    }
+    if (first && !args.once) console.log('Watching ' + wallets.length + ' wallet(s). New trades show up here.');
+    first = false;
+    if (args.once) return null;
+    await sleep((Number(args.interval) || 30) * 1000);
+  }
+}

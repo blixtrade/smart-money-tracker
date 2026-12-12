@@ -1,0 +1,27 @@
+{
+  "wallet-trades": {
+    "wallet": "AEjQP2gxyVrrtJqUw5dCoNLgfjXhoTreJY8sTKar6dPv",
+    "trades": [
+      {
+        "at": "2026-11-28T17:58:10.000Z",
+        "side": "sell",
+        "mint": "8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump",
+        "tokens": 20784503.577184,
+        "sol": 1.3703,
+        "signature": "5Vw8EmJ5ggWHeNjsa94aG6nmurukKuMVc9a9948jYvtyS6u3CvXuG9Bqfht2eyMhLZJX8kGCn86JHBuNfuNnxC9i"
+      },
+      {
+        "at": "2026-11-28T17:57:38.000Z",
+        "side": "buy",
+        "mint": "8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump",
+        "tokens": 20784503.577184,
+        "sol": 0.6153,
+        "signature": "3TQ56qXeGVhA45hUyUrYDy88xScT2jzQthLfo9uwuzsgnTUtTzhDzyaV4QUhTnrpwSVDms59PXWTn5E5KTXMRZrs"
+      }
+    ],
+    "count": 2,
+    "transactions_read": 6,
+    "note": "A trade = a transaction where the wallet swapped one coin against SOL. Its newest transactions are read; older trades need a bigger limit.",
+    "source": "The wallet's own transactions, read on chain."
+  }
+}
