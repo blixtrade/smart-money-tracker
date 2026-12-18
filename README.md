@@ -7,14 +7,14 @@ Smart money tracker for Solana memecoins: follow any wallets and see every pump.
   &nbsp;<a href="https://memecoinapi.com/keys"><b>Get an API key &rarr;</b></a>
 </p>
 
-![license](https://img.shields.io/badge/license-MIT-green) ![node](https://img.shields.io/badge/node-%3E%3D18-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![npm version](https://img.shields.io/npm/v/smart-money-tracker?color=14f195)](https://www.npmjs.com/package/smart-money-tracker) [![npm downloads](https://img.shields.io/npm/dm/smart-money-tracker)](https://www.npmjs.com/package/smart-money-tracker) ![license](https://img.shields.io/badge/license-MIT-green) ![node](https://img.shields.io/badge/node-%3E%3D18-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ## Quick start
 
 ```bash
 export MEMECOINAPI_KEY=c2a_your_key        # PowerShell: $env:MEMECOINAPI_KEY="c2a_your_key"
-npx github:blixtrade/smart-money-tracker AEjQP2gxyVrrtJqUw5dCoNLgfjXhoTreJY8sTKar6dPv
-npx github:blixtrade/smart-money-tracker --interval 15   # wallets from wallets.txt
+npx smart-money-tracker AEjQP2gxyVrrtJqUw5dCoNLgfjXhoTreJY8sTKar6dPv
+npx smart-money-tracker --interval 15   # wallets from wallets.txt
 ```
 
 Make the key at [memecoinapi.com/keys](https://memecoinapi.com/keys). Calls cost a fraction of a cent each from prepaid credit; see [pricing](https://memecoinapi.com/pricing).
@@ -30,7 +30,7 @@ $ smart-money-tracker AEjQP2gxyVrrtJqUw5dCoNLgfjXhoTreJY8sTKar6dPv --once
 ## Use it from Node
 
 ```bash
-npm install github:blixtrade/smart-money-tracker
+npm install smart-money-tracker
 ```
 
 ```js
