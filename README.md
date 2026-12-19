@@ -2,6 +2,12 @@
 
 Smart money tracker for Solana memecoins: follow any wallets and see every pump.fun and memecoin buy and sell they make, live in your terminal. Copy-trading signals without a browser.
 
+[![CI](https://github.com/blixtrade/smart-money-tracker/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/smart-money-tracker/actions/workflows/test.yml) [![GitHub stars](https://img.shields.io/github/stars/blixtrade/smart-money-tracker?style=flat&color=14f195)](https://github.com/blixtrade/smart-money-tracker/stargazers) [![Good first issues](https://img.shields.io/github/issues/blixtrade/smart-money-tracker/good%20first%20issue?label=good%20first%20issues&color=7c3aed)](https://github.com/blixtrade/smart-money-tracker/labels/good%20first%20issue) ![Node 18+](https://img.shields.io/badge/node-%E2%89%A518-5FA04E) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+<p align="center">
+  <img src="assets/demo.svg" alt="smart-money-tracker demo" width="820">
+</p>
+
 <p>
   <a href="https://memecoinapi.com"><b>Powered by memecoinapi.com</b></a>: one API for pump.fun and every memecoin launchpad.
   &nbsp;<a href="https://memecoinapi.com/keys"><b>Get an API key &rarr;</b></a>
