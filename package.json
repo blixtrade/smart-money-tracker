@@ -4,17 +4,21 @@
   "description": "Smart money tracker for Solana memecoins: follow any wallets and see every pump.fun and memecoin buy and sell they make, live in your terminal. Copy-trading signals without a browser. memecoinapi.com",
   "type": "module",
   "main": "index.js",
-  "exports": "./index.js",
+  "exports": {
+    "types": "./index.d.ts",
+    "import": "./index.js"
+  },
   "bin": {
     "smart-money-tracker": "cli.js"
   },
   "files": [
     "index.js",
     "cli.js",
-    "lib"
+    "lib",
+    "index.d.ts"
   ],
   "scripts": {
-    "test": "node --test test/run.test.js"
+    "test": "node --test"
   },
   "keywords": [
     "memecoin",
@@ -48,5 +52,6 @@
   },
   "bugs": {
     "url": "https://github.com/blixtrade/smart-money-tracker/issues"
-  }
+  },
+  "types": "./index.d.ts"
 }
