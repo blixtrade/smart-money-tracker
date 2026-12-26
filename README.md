@@ -46,6 +46,8 @@ npx smart-money-tracker AEjQP2gxyVrrtJqUw5dCoNLgfjXhoTreJY8sTKar6dPv
 npx smart-money-tracker --interval 15   # wallets from wallets.txt
 ```
 
+Use `--min-sol 0.5` to show only trades of at least 0.5 SOL. The minimum defaults to zero and applies to both text and `--json` output.
+
 Make the key at [memecoinapi.com/keys](https://memecoinapi.com/keys). Calls cost a fraction of a cent each from prepaid credit; see [pricing](https://memecoinapi.com/pricing).
 
 ## What it looks like
