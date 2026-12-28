@@ -3,7 +3,7 @@ import { usd, pct, num, short, ago, yes, table } from './lib/format.js';
 export { API, KEY_URL, MemecoinApiError };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export const USAGE = 'Usage: smart-money-tracker <wallet> [more wallets...] [--interval 30] [--once] [--json]\nOr put one wallet per line in wallets.txt.';
+export const USAGE = 'Usage: smart-money-tracker <wallet> [more wallets...] [--min-sol <n>] [--interval 30] [--once] [--json]\nOr put one wallet per line in wallets.txt.';
 
 /** A wallet's latest memecoin buys and sells. */
 export const walletTrades = (wallet, { limit = 10, ...o } = {}) => call('/v1/memecoin/wallet/' + addr(wallet, 'wallet') + '/trades', { ...o, query: { limit } });
@@ -18,6 +18,9 @@ export function fresh(trades, seen) {
 export const line = (wallet, t, label) => [ago(t.at).padStart(4), (label || short(wallet)).padEnd(12), t.side === 'buy' ? 'BUY ' : 'SELL', num(t.sol, 3).padStart(8) + ' SOL', t.mint].join('  ');
 
 export async function run(args) {
+  const raw = args['min-sol'] ?? 0;
+  const minSol = typeof raw === 'string' && raw.trim() ? Number(raw) : raw;
+  if (!Number.isFinite(minSol) || minSol < 0) throw new Error('--min-sol must be a finite non-negative number');
   let wallets = args._;
   if (!wallets.length) { try { const { readFileSync } = await import('node:fs'); wallets = readFileSync('wallets.txt', 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#')); } catch { /* none */ } }
   if (!wallets.length) throw new Error(USAGE);
@@ -26,7 +29,10 @@ export async function run(args) {
   for (;;) {
     for (const w of wallets) {
       const d = await walletTrades(w, { limit: 10 });
-      for (const t of fresh(d.trades, seen)) if (!first || args.once) console.log(args.json ? JSON.stringify({ wallet: w, ...t }) : line(w, t));
+      for (const t of fresh(d.trades, seen)) {
+        if ((first && !args.once) || (t.sol || 0) < minSol) continue;
+        console.log(args.json ? JSON.stringify({ wallet: w, ...t }) : line(w, t));
+      }
     }
     if (first && !args.once) console.log('Watching ' + wallets.length + ' wallet(s). New trades show up here.');
     first = false;
