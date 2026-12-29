@@ -21,7 +21,7 @@ export async function run(args) {
   const raw = args['min-sol'] ?? 0;
   const minSol = typeof raw === 'string' && raw.trim() ? Number(raw) : raw;
   if (!Number.isFinite(minSol) || minSol < 0) throw new Error('--min-sol must be a finite non-negative number');
-  const interval = args.interval === undefined ? 30 : Number(args.interval);
+  const interval = args.interval === undefined ? 30 : typeof args.interval === 'boolean' || (typeof args.interval === 'string' && !args.interval.trim()) ? NaN : Number(args.interval);
   if (!Number.isFinite(interval) || interval < 1) throw new Error('Invalid --interval: use a number of seconds >= 1.\n' + USAGE);
   let wallets = args._;
   if (!wallets.length) { try { const { readFileSync } = await import('node:fs'); wallets = readFileSync('wallets.txt', 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#')); } catch { /* none */ } }
