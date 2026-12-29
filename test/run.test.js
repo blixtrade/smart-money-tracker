@@ -32,3 +32,4 @@ test('--min-sol rejects invalid values before making a request', async () => {
   assert.equal(calls.length, 0);
 });
 test('an invalid --interval is rejected', async () => { for (const interval of ['0', '-2', 'foo']) { reset(); await assert.rejects(run({ _: ['AEjQP2gxyVrrtJqUw5dCoNLgfjXhoTreJY8sTKar6dPv'], once: true, interval }), /Invalid --interval/); assert.equal(calls.length, 0); } });
+test('run rejects --interval without a value', async () => { await assert.rejects(run({ _: ['W'], interval: true, once: true }), /Invalid --interval/); });
