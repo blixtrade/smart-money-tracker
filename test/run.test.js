@@ -33,3 +33,33 @@ test('--min-sol rejects invalid values before making a request', async () => {
 });
 test('an invalid --interval is rejected', async () => { for (const interval of ['0', '-2', 'foo']) { reset(); await assert.rejects(run({ _: ['AEjQP2gxyVrrtJqUw5dCoNLgfjXhoTreJY8sTKar6dPv'], once: true, interval }), /Invalid --interval/); assert.equal(calls.length, 0); } });
 test('run rejects --interval without a value', async () => { await assert.rejects(run({ _: ['W'], interval: true, once: true }), /Invalid --interval/); });
+
+test('one failing wallet logs an error and the rest still emit (#2)', async (t) => {
+  const good = fx['wallet-trades'].wallet;
+  const bad = 'So11111111111111111111111111111111111111112';
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url) => String(url).includes(bad)
+    ? new Response(JSON.stringify({ error: { message: 'rate limited' } }), { status: 429, headers: { 'content-type': 'application/json' } })
+    : original(url);
+  const log = t.mock.method(console, 'log', () => {});
+  const err = t.mock.method(console, 'error', () => {});
+  try {
+    await run(parse([bad, good, '--once']));
+  } finally {
+    globalThis.fetch = original;
+  }
+  assert.equal(err.mock.calls.length, 1);
+  assert.match(err.mock.calls[0].arguments[0], /rate limited/);
+  assert.equal(log.mock.calls.length, 2);
+});
+
+test('invalid wallet and missing key still throw before the loop (#2)', async () => {
+  await assert.rejects(run(parse(['not-a-wallet', '--once'])), /Solana wallet/);
+  const key = process.env.MEMECOINAPI_KEY;
+  delete process.env.MEMECOINAPI_KEY;
+  try {
+    await assert.rejects(run(parse([fx['wallet-trades'].wallet, '--once'])), /No API key/);
+  } finally {
+    process.env.MEMECOINAPI_KEY = key;
+  }
+});

@@ -26,11 +26,15 @@ export async function run(args) {
   let wallets = args._;
   if (!wallets.length) { try { const { readFileSync } = await import('node:fs'); wallets = readFileSync('wallets.txt', 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#')); } catch { /* none */ } }
   if (!wallets.length) throw new Error(USAGE);
+  wallets.forEach((w) => addr(w, 'wallet'));
+  if (!process.env.MEMECOINAPI_KEY) throw new MemecoinApiError(`No API key. Make one at ${KEY_URL}, then: export MEMECOINAPI_KEY=c2a_...`, 401, 'missing_api_key');
   const seen = new Set();
   let first = true;
   for (;;) {
     for (const w of wallets) {
-      const d = await walletTrades(w, { limit: 10 });
+      let d;
+      try { d = await walletTrades(w, { limit: 10 }); }
+      catch (e) { console.error('wallet ' + short(w) + ': ' + e.message); continue; }
       for (const t of fresh(d.trades, seen)) {
         if ((first && !args.once) || (t.sol || 0) < minSol) continue;
         console.log(args.json ? JSON.stringify({ wallet: w, ...t }) : line(w, t));
